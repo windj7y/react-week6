@@ -1,0 +1,58 @@
+import Layout from "../layout/Layout";
+import Cart from "../pages/Cart";
+import Checkout from "../pages/Checkout";
+import Home from "../pages/Home";
+import Login from "../pages/Login";
+import NotFound from "../pages/NotFound";
+import Product from "../pages/Product";
+import Products from "../pages/Products";
+import AdminProducts from '../pages/admin/Products';
+
+const routes = [
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      {
+        index: true,
+        element: <Home />
+      },
+      {
+        path: 'products',
+        element: <Products />
+      },
+      {
+        path: 'product/:id',
+        element: <Product />
+      },
+      {
+        path: 'cart',
+        element: <Cart />
+      },
+      {
+        path: 'checkout',
+        element: <Checkout />
+      },
+      {
+        path: '*',
+        element: <NotFound />
+      }
+    ]
+  },
+  {
+    path: '/login',
+    element: <Login />
+  },
+  {
+    path: '/admin',
+    children: [
+      {
+        path: 'products',
+        element: <AdminProducts />
+      }
+    ]
+
+  }
+]
+
+export default routes
